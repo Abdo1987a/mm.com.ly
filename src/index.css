@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    @apply font-sans antialiased bg-gray-50 text-gray-900 dark:bg-[#0b0f19] dark:text-[#f8fafc];
+  }
+}
+
+.font-sans {
+  font-family: "Cairo", "Inter", sans-serif;
+}
+
+/* Global Dark Mode Direct Overrides */
+.dark {
+  color-scheme: dark;
+}
+
+.dark .bg-white {
+  background-color: #111827 !important; /* slate-900/gray-900 */
+}
+
+/* Base text color adjustments in dark mode */
+.dark .text-gray-900 {
+  color: #f9fafb !important; /* gray-50 */
+}
+
+.dark .text-gray-800 {
+  color: #f3f4f6 !important; /* gray-100 */
+}
+
+.dark .text-gray-750 {
+  color: #e5e7eb !important; /* gray-200 */
+}
+
+.dark .text-gray-700 {
+  color: #e5e7eb !important; /* gray-200 */
+}
+
+.dark .text-gray-650 {
+  color: #d1d5db !important; /* gray-300 */
+}
+
+.dark .text-gray-600 {
+  color: #d1d5db !important; /* gray-300 */
+}
+
+.dark .text-gray-500 {
+  color: #9ca3af !important; /* gray-400 */
+}
+
+.dark .text-gray-405 {
+  color: #9ca3af !important; /* gray-400 */
+}
+
+.dark .text-gray-400 {
+  color: #9ca3af !important; /* gray-400 */
+}
+
+/* Background panel overrides */
+.dark .bg-gray-50 {
+  background-color: #0b0f19 !important; /* slate-950/deep navy */
+}
+
+.dark .bg-gray-100 {
+  background-color: #1f2937 !important; /* gray-800 */
+}
+
+.dark .bg-gray-50\/50 {
+  background-color: #111827 !important; /* gray-900 */
+}
+
+.dark .bg-gray-200 {
+  background-color: #374151 !important; /* gray-700 */
+}
+
+/* Border overrides */
+.dark .border-gray-50,
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300,
+.dark .border-gray-150 {
+  border-color: #1f2937 !important; /* gray-800 */
+}
+
+.dark .border-t,
+.dark .border-b,
+.dark .border-l,
+.dark .border-r {
+  border-color: #1f2937 !important; /* gray-800 */
+}
+
+/* Quick search & Input tags */
+.dark input, 
+.dark select, 
+.dark textarea {
+  background-color: #1f2937 !important; /* gray-800 */
+  color: #f9fafb !important;
+  border-color: #374151 !important; /* gray-700 */
+}
+
+.dark input::placeholder {
+  color: #6b7280 !important; /* gray-500 */
+}
+
+/* Modals & popup elements */
+.dark .bg-black\/60 {
+  background-color: rgba(0, 0, 0, 0.82) !important;
+}
+
+/* Badge colors & Stat states */
+.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+}
+
+.dark .text-blue-600,
+.dark .text-blue-700 {
+  color: #60a5fa !important;
+}
+
+.dark .bg-green-50 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+.dark .text-green-600,
+.dark .text-green-700 {
+  color: #34d399 !important;
+}
+
+.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+}
+
+.dark .text-red-600,
+.dark .text-red-700 {
+  color: #f87171 !important;
+}
+
+.dark .bg-orange-50 {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+}
+
+.dark .text-orange-600,
+.dark .text-orange-750 {
+  color: #fbbf24 !important;
+}
+
+.dark .bg-yellow-50 {
+  background-color: rgba(234, 179, 8, 0.15) !important;
+}
+
+.dark .text-yellow-600 {
+  color: #fbbf24 !important;
+}
+
+/* Sub-page headers & hover transitions */
+.dark .hover\:bg-gray-50:hover {
+  background-color: #1f2937 !important;
+}
+
+.dark .hover\:bg-gray-100:hover {
+  background-color: #1f2937 !important;
+}
+
+.dark .bg-blue-50\/50 {
+  background-color: rgba(29, 78, 216, 0.25) !important;
+}
+
+/* ==========================================
+   🖨️ PREMIUM PRINT-ONLY STYLES (A4 DESIGN)
+   ========================================== */
+@media print {
+  /* Force light theme colors on printing */
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    font-family: "Cairo", "Inter", sans-serif !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Hide navigation sidebar, headers, controls, select elements and sandbox */
+  .no-print,
+  button,
+  select,
+  input,
+  textarea,
+  nav,
+  aside,
+  header,
+  .fixed-sidebar,
+  .mfg-role-sandbox,
+  .tabs-panels,
+  [role="tablist"],
+  .tab-buttons,
+  .action-buttons,
+  .alert-banner {
+    display: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Unset layouts that cause clipping on print */
+  #root, 
+  main,
+  .app-container,
+  .content-container {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+
+  /* Format standard tables for crisp printing */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 15px 0 !important;
+    page-break-inside: auto !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    page-break-after: auto !important;
+  }
+
+  th {
+    background-color: #f3f4f6 !important;
+    color: #000000 !important;
+    font-weight: 800 !important;
+    border: 1px solid #9ca3af !important;
+    padding: 8px !important;
+    text-align: right !important;
+  }
+
+  td {
+    border: 1px solid #d1d5db !important;
+    padding: 8px !important;
+    color: #111827 !important;
+    text-align: right !important;
+  }
+
+  /* Forced view for printable certificates/invoices/ledgers */
+  .print-sheet-force {
+    display: block !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    z-index: 100000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    padding: 30px !important;
+    box-shadow: none !important;
+    border: none !important;
+    direction: rtl !important;
+  }
+
+  /* Ensure background colors are preserved in chrome/safari */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+}

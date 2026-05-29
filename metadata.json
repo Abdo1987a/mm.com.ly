@@ -1,0 +1,8 @@
+{
+  "name": "Remix: نظام المبيعات والمخازن المتكامل",
+  "description": "تطبيق احترافي لإدارة المبيعات، المشتريات، والمخزون مع تقارير وإدارة فواتير.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
